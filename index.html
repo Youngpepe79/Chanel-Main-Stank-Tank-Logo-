@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stank Tank Overlay</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Glow animation */
+@keyframes glow {
+  0%   { filter: drop-shadow(0 0 10px #39ff14); }
+  50%  { filter: drop-shadow(0 0 26px #9b5cff); }
+  100% { filter: drop-shadow(0 0 10px #39ff14); }
+}
+
+/* Gradient outline frame */
+.outline {
+  position: absolute;
+  padding: 6px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #39ff14, #9b5cff);
+  animation: glow 3s ease-in-out infinite;
+  box-sizing: border-box;
+}
+
+/* Inner cutout */
+.outline::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: transparent;
+  border-radius: 14px;
+}
+
+/* Gameplay outline */
+#game {
+  top: 50px;
+  left: 40px;
+  right: 40px;
+  bottom: 40px;
+  pointer-events: none;
+}
+
+/* Webcam outline */
+#webcam {
+  top: 110px;
+  left: 80px;
+  width: 640px;
+  height: 360px;
+}
+
+/* Title container */
+#title {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 22px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 32px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #39ff14;
+  background: linear-gradient(135deg, #39ff14, #9b5cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Title -->
+<div id="title">STANK TANK</div>
+
+<!-- Gameplay outline -->
+<div id="game" class="outline"></div>
+
+<!-- Webcam outline -->
+<div id="webcam" class="outline"></div>
+
+</body>
+</html>
